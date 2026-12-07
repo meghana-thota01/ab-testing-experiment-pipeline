@@ -87,4 +87,26 @@ Exception: `cookie_cats.csv` is a source of truth, but it's excluded for **legal
 - "The file isn't there" turned out to be "the file was sorted somewhere I didn't expect." Safari had auto-unzipped it and kept an old date. **Search by name (`find`) instead of scanning a sorted list.** Same idea in data work: query for the missing row directly.
 
 ### Interview Q&A (Phase 0)
-*(To be filled in after the Phase 0 interview check.)*
+Pattern for every "why" question: **situation → decision → trade-off.**
+
+**Q1. The dataset's license was "Unknown". What did you do, and why?**
+- *My first answer:* "No one has given permission to share the data again." (Right definition, but no action.)
+- **Strong answer:** "Kaggle listed the license as Unknown, so redistribution rights weren't clear. I used the data for analysis but didn't commit it to my public repo: it's gitignored, and the README links to the source and explains how to download it. For CI, I use a small synthetic sample in the same format, so the pipeline can be tested without redistributing the real data."
+
+**Q2. Why commit the lockfile but not the virtual environment?**
+- *My first answer:* "Because it works on any computer and can commit to git." (Described only the lockfile, not the contrast.)
+- **Strong answer:** "The lockfile is the source of truth: a small text file with exact versions, so CI and reviewers install exactly what I tested with. The venv is a generated build artifact: large, and specific to the platform that built it (a Linux venv won't run on a Mac). So it's gitignored and rebuilt with `uv sync`." *Hook: recipe vs cooked meal.*
+
+**Q3. Your `profiles.yml` is in a public repo. How do you avoid leaking credentials?**
+- *My first answer:* "I don't know."
+- **Strong answer:** "`profiles.yml` contains only config, no secrets. Credentials are read at runtime with dbt's `env_var()`, e.g. `{{ env_var('SNOWFLAKE_PASSWORD') }}`, so the file only has the variable *name*. Locally the value comes from my shell environment; in CI from GitHub Actions secrets. `.gitignore` also blocks `.env` files and private keys." *Line: config in Git, secrets in the environment.*
+
+**Q4. Why dbt instead of plain SQL scripts, and DuckDB before Snowflake?**
+- *My first answer:* "dbt is the industry standard for warehouse transformation, with testing and docs built in; DuckDB is a single-file database." (Good on dbt; missing *why not Snowflake first*.)
+- **Strong answer:** "dbt handles build order through `ref()` and has built-in tests and docs, so every metric is tested and traceable. I developed on DuckDB because it's free, needs no server or account, and runs the same in CI. Then I switched the profile to Snowflake. Because dbt separates SQL from the connection, the switch is mostly config."
+
+**Q5. View vs table in dbt, and why staging = view, marts = table?**
+- *My first answer:* skipped.
+- **Strong answer:** "A view is a saved query. It stores no data and re-runs on every read, so it's always fresh and uses no storage. A table stores results, so reads are fast, but it only updates when dbt rebuilds it. Staging is light cleanup mostly read by other models, so views are fine. Marts are queried repeatedly by dashboards, so tables make those reads fast and, on Snowflake, cheaper."
+
+**To review:** Q2 (state the contrast), Q3 (env_var pattern), Q5.
