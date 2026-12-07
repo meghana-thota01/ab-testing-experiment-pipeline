@@ -1,0 +1,26 @@
+# --- Data: license is "Unknown", so raw data stays local ---
+data/raw/*
+!data/raw/.gitkeep
+
+# --- Secrets: never commit credentials ---
+.env
+*.pem
+*.p8
+dbt/profiles.yml
+
+# --- Python environment & caches (rebuildable) ---
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- dbt generated output (rebuildable with `dbt build`) ---
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+*.duckdb
+*.duckdb.wal
+
+# --- OS clutter ---
+.DS_Store
