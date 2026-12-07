@@ -1,0 +1,25 @@
+# dbt project settings: the project's "ID card".
+name: ab_testing
+version: "1.0.0"
+config-version: 2
+
+# Which connection profile (in profiles.yml) this project uses.
+profile: ab_testing
+
+# Where dbt looks for each kind of file.
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+# Folders dbt creates when building; deleted by `dbt clean`.
+clean-targets: ["target", "dbt_packages"]
+
+# Default materializations: how each layer is built in the database.
+# staging = view (a saved query, always fresh, cheap)
+# marts   = table (stored results, fast for dashboards)
+models:
+  ab_testing:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

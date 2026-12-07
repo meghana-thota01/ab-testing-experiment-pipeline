@@ -10,7 +10,7 @@
 - [x] `.gitignore` (raw data, secrets, generated files)
 - [x] Python 3.12 environment with uv (`pyproject.toml`, `uv.lock`, `.python-version`)
 - [x] Repo folder structure, README stub, LEARNING_NOTES.md, PROGRESS.md
-- [ ] Initialize dbt project with DuckDB
+- [x] Initialize dbt project with DuckDB (`dbt debug` passes)
 - [ ] Phase 0 interview check
 
 ## Phase 1: A/B testing foundations
@@ -70,4 +70,4 @@
 ---
 
 ## Session log
-- **2026-12-07:** Setup steps 1–3 done. Phase 0: `.gitignore`, uv environment, repo structure. **Next:** initialize the dbt project.
+- **2026-12-07:** Setup steps 1–3 done. Phase 0: `.gitignore`, uv environment, repo structure. dbt project initialized on DuckDB. **Next:** Phase 0 interview check, then Phase 1.

@@ -1,0 +1,11 @@
+# Connection settings. This file contains NO secrets and is safe to commit.
+# Any credentials (Snowflake, Phase 7) are read from environment variables
+# with env_var(), so only the variable NAMES appear here.
+ab_testing:
+  target: dev          # the default connection when no --target is given
+  outputs:
+    dev:
+      type: duckdb
+      # Local DuckDB database file (gitignored). Path is relative to the dbt/ folder.
+      path: "{{ env_var('DUCKDB_PATH', 'cookie_cats.duckdb') }}"
+      threads: 4

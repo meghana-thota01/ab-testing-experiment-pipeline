@@ -56,6 +56,33 @@ Exception: `cookie_cats.csv` is a source of truth, but it's excluded for **legal
 - `dbt/` for SQL, `analysis/` for statistics, `docs/` for writing, `tests/` for tests. This separates concerns, so each part can be tested and changed on its own.
 - **Functions in `.py` files instead of notebooks:** they can be imported, tested with pytest, and run in CI. Notebooks are for exploring, not for production logic.
 
+### dbt project setup
+- **`dbt_project.yml`:** project settings: name, which profile to use, folder paths, default materializations per folder.
+- **`profiles.yml`:** *connection* settings: which database and how to log in. A profile has one or more **targets** (e.g. `dev` = DuckDB, later `snowflake`). `target: dev` is the default.
+- **Materialization:** how dbt builds a model. `view` = a saved query, recomputed when queried (cheap, always fresh). `table` = stored results (fast to read; good for marts and dashboards). Our defaults: staging = view, marts = table.
+- **`dbt debug`:** checks that config files are valid and the database connection works. Run it first whenever you set up a new connection.
+- `--profiles-dir .` tells dbt to use the `profiles.yml` in the current folder instead of the default `~/.dbt/`.
+- **DuckDB:** an in-process analytical database stored in one file (`cookie_cats.duckdb`, gitignored). No server, no account.
+
+**Decision: commit `profiles.yml`, with secrets in environment variables.**
+- It contains no secrets: DuckDB is just a file path. For Snowflake we'll use `{{ env_var('SNOWFLAKE_PASSWORD') }}`, so only the variable *name* is in Git.
+- Benefit: CI and anyone who clones can run dbt with no extra setup. Alternative: gitignore it and commit `profiles.example.yml`. Also safe, but adds a manual step.
+- **Interview line:** "Config lives in Git; secrets live in environment variables or a secrets manager."
+- `dbt/.user.yml` is an anonymous ID dbt creates for usage stats. It's machine-specific, so it's gitignored.
+
+### dbt vs alternatives
+| Option | Why / why not |
+|---|---|
+| **dbt** ✅ | SQL transformations with tests, docs, lineage and build order handled for you |
+| Plain SQL scripts | Simple, but you manage order, tests and docs yourself |
+| pandas only | Logic is stuck in Python instead of the warehouse where BI tools can use it |
+
+| Database | Why / why not |
+|---|---|
+| **DuckDB** ✅ | Free, single file, fast analytics, perfect for local dev and CI |
+| Postgres | Needs a server; row-oriented (built for apps rather than analytics) |
+| **Snowflake** (Phase 7) | Real cloud warehouse; trial has a 30-day limit |
+
 ### Debugging lesson
 - "The file isn't there" turned out to be "the file was sorted somewhere I didn't expect." Safari had auto-unzipped it and kept an old date. **Search by name (`find`) instead of scanning a sorted list.** Same idea in data work: query for the missing row directly.
 
