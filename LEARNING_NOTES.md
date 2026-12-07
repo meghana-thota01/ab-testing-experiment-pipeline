@@ -110,3 +110,32 @@ Pattern for every "why" question: **situation → decision → trade-off.**
 - **Strong answer:** "A view is a saved query. It stores no data and re-runs on every read, so it's always fresh and uses no storage. A table stores results, so reads are fast, but it only updates when dbt rebuilds it. Staging is light cleanup mostly read by other models, so views are fine. Marts are queried repeatedly by dashboards, so tables make those reads fast and, on Snowflake, cheaper."
 
 **To review:** Q2 (state the contrast), Q3 (env_var pattern), Q5.
+
+---
+
+## Phase 1: A/B testing foundations
+
+### What is an A/B test?
+- **Definition:** show two versions to two **random** groups of users, measure which performs better, and use statistics to check whether the difference is real or luck.
+- **4 parts:** (1) a change to test, (2) random assignment, (3) a metric, (4) a decision (ship / don't ship).
+- **Cookie Cats:** A = `gate_30` (control, current), B = `gate_40` (treatment, new). Metrics: `retention_1`, `retention_7`, `sum_gamerounds`.
+
+### Randomization
+- **Why:** random assignment makes the groups the same *on average* in everything, including traits we never measured. So the only systematic difference is the change, and a difference in outcomes is either **caused by the change** or **random noise**.
+- **Confounding:** when a hidden factor drives both "who gets the change" and the outcome. Example: users who *chose* to turn on notifications retain better, but they were already more engaged. Correlation, not causation.
+- **Large samples make randomization reliable:** 10 coin flips can give 7 heads; 90,000 will be very close to 50%.
+- **Counterfactual:** what would have happened without the change. The control group stands in for it.
+- **Unit of randomization:** the thing that gets assigned. Here it's the **player** (`userid`), assigned once and kept in their group. Randomizing by session would mix both experiences for the same player.
+
+### Control vs treatment
+- **Control (A):** the current experience, the baseline. **Treatment (B):** the new change.
+- Control = the version you'd keep if the test shows no improvement.
+
+### When you can't randomize
+- Observational analysis: cheap, but open to confounding.
+- Quasi-experiments (difference-in-differences, before/after with a comparison group): weaker, need more assumptions.
+- Randomized A/B test: the gold standard for causal claims.
+
+### Quick-check answers
+- **"Users who turned on notifications retain 2× better, so force them on":** not an A/B test. Users **chose** to turn notifications on, so engaged users self-selected (confounding). Fix: randomly assign users to notifications on vs off, then compare retention.
+- **Control vs treatment in Cookie Cats:** control = `gate_30`, because it's the current live experience (the baseline we'd keep); treatment = `gate_40`, the proposed change.
