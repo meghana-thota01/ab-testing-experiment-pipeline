@@ -32,5 +32,23 @@ About 90,000 new players were randomly assigned to one of two versions:
 
 *How exactly we compare rounds between groups is decided in section 5.*
 
-## 5. Statistical settings and decision rule
+## 5. Baseline (control group only)
+A real team would take the baseline from historical data before launch. This dataset was collected after the experiment ran, so the honest stand-in is the **control group (`gate_30`) only**: it describes the current game and says nothing about the treatment's effect. **The treatment group was not looked at.**
+
+| Control (`gate_30`) | Value |
+|---|---|
+| Players | 44,700 |
+| 1-day retention | 44.82% |
+| 7-day retention | 19.02% |
+
+Query (DuckDB):
+```sql
+SELECT COUNT(*), AVG(retention_1::INT), AVG(retention_7::INT)
+FROM 'data/raw/cookie_cats.csv'
+WHERE version = 'gate_30';
+```
+
+**Business framing:** moving the gate is a cheap, easily reversible configuration change, so even fairly small changes in 7-day retention matter.
+
+## 6. Statistical settings and decision rule
 *To be decided.*
