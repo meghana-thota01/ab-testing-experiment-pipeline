@@ -14,11 +14,11 @@
 - [x] Phase 0 interview check (review Q2, Q3, Q5)
 
 ## Phase 1: A/B testing foundations
-- [ ] Randomization; control vs treatment
-- [ ] Hypotheses; p-value; significance level
-- [ ] Power; MDE; confidence intervals
-- [ ] Type I and Type II errors
-- [ ] Primary, secondary and guardrail metrics
+- [x] Randomization; control vs treatment
+- [x] Hypotheses; p-value; significance level
+- [x] Power; MDE; confidence intervals
+- [x] Type I and Type II errors
+- [x] Primary, secondary and guardrail metrics
 - [ ] Interview check
 
 ## Phase 2: Experiment design (before looking at results)
@@ -71,3 +71,4 @@
 
 ## Session log
 - **2026-12-07:** Setup steps 1–3 done. Phase 0: `.gitignore`, uv environment, repo structure. dbt project initialized on DuckDB. Phase 0 interview check done. **Next:** Phase 1, A/B testing foundations (starting with randomization and control vs treatment).
+- **2026-12-09:** Phase 1 lessons done (hypotheses, p-value, α, errors, power, MDE, CIs, metric types). **Next:** Phase 1 interview check, then Phase 2 experiment plan.

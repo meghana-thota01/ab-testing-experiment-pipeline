@@ -139,3 +139,53 @@ Pattern for every "why" question: **situation → decision → trade-off.**
 ### Quick-check answers
 - **"Users who turned on notifications retain 2× better, so force them on":** not an A/B test. Users **chose** to turn notifications on, so engaged users self-selected (confounding). Fix: randomly assign users to notifications on vs off, then compare retention.
 - **Control vs treatment in Cookie Cats:** control = `gate_30`, because it's the current live experience (the baseline we'd keep); treatment = `gate_40`, the proposed change.
+
+### Hypotheses
+- **Null hypothesis (H₀):** "nothing is going on." Cookie Cats: gate position has **no effect** on retention (gate_40 = gate_30).
+- **Alternative (H₁):** gate_40 ≠ gate_30. **Two-sided**, because the change could help *or* hurt. Picking one-sided *after* seeing data is a cheat.
+- Logic: **assume H₀**, then ask if the data is too extreme to believe it. Like a courtroom: innocent until proven guilty.
+
+### p-value
+- **p-value = probability of seeing a difference at least this big *if H₀ were true*.**
+- Small p: data surprising under "no effect", so doubt H₀. Large p: consistent with luck.
+- ❌ NOT "probability H₀ is true". ❌ NOT "probability B is better".
+- A large p-value does **not prove** no effect, only "not enough evidence" (not guilty ≠ innocent).
+- Coin intuition: 60+ heads (or 40 or fewer) in 100 fair flips happens only about 5% of the time.
+
+### Significance level (α)
+- The cut-off chosen **before** the analysis, usually **0.05**. p < α means statistically significant, reject H₀.
+- α = the **false-alarm rate**: if a change does nothing, about 5% of tests still look significant.
+- Choosing α after seeing results = p-hacking. Stricter (0.01) for risky changes; looser (0.10) for cheap, reversible ones.
+
+### Type I / Type II errors
+| | Meaning | Rate | Business cost |
+|---|---|---|---|
+| **Type I** (false alarm) | Say there's an effect when there isn't | α | Ship a useless or harmful change |
+| **Type II** (missed effect) | Miss an effect that is real | β | Throw away a change that would have helped |
+
+### Power
+- **Power = 1 − β**, the chance of detecting an effect *if it really exists*. Standard target: **80%**.
+- More power comes from: **more users** (main lever), a bigger true effect, a less noisy metric, or a looser α (more false alarms).
+
+### Minimum detectable effect (MDE)
+- The **smallest change worth detecting**. A **business** decision ("what change in retention would matter?").
+- Smaller MDE needs many more users.
+- **α, power, MDE and sample size are linked:** fix three, and the math gives the fourth. That calculation is a **power analysis** (Phase 2).
+
+### Confidence intervals (CI)
+- p-value: *is there* a difference? **CI: how big is it, give or take?**
+- 95% CI = range of plausible values for the true difference.
+- **95% CI excludes 0 ⟺ p < 0.05** (two-sided).
+- Managers prefer CIs: "retention drops 0.5 to 2.5 points" can be acted on; "p = 0.003" can't.
+
+### Primary, secondary and guardrail metrics
+| Type | Role | Cookie Cats |
+|---|---|---|
+| **Primary** (the "OEC", overall evaluation criterion) | The **one** metric the decision hinges on; chosen before the test | **7-day retention** |
+| **Secondary** | Helps explain *why* the primary moved; doesn't decide alone | **1-day retention** |
+| **Guardrail** | Must **not get worse**; can block a launch even if the primary wins | **Engagement (`sum_gamerounds`)** |
+- **One primary metric:** with many "primary" metrics, one will win by luck (multiple testing), and the team picks whichever looks good.
+- **Why 7-day over 1-day as primary:** it's closer to long-term value (players who stay become paying players). 1-day is noisier and reacts to short-term novelty.
+- **Good metric qualities:** tied to business value, **sensitive** (can move during the test), **robust** (not swung by noise or a few outliers), measurable for every user.
+- **Guardrails come in two kinds:** business guardrails (engagement, revenue, crashes, latency) and **trust guardrails** (sample ratio mismatch: is the data itself valid? Phase 4).
+- **Trade-off example:** if gate_40 improves retention but sharply cuts rounds played, there may be less monetization. The guardrail forces a conversation instead of a blind ship.
