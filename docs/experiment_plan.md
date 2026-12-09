@@ -20,11 +20,17 @@ About 90,000 new players were randomly assigned to one of two versions:
 - Coming back after 1 day can just be first-day excitement about something new; 7 days shows a habit forming.
 - We pick **one** deciding metric in advance, so we can't choose whichever number looks best after seeing the results.
 
-## 3. Secondary metric
-*To be decided.*
+## 3. Secondary metric: 1-day retention
+**Definition:** the share of players in a group who came back and played 1 day after installing (`retention_1 = TRUE`).
 
-## 4. Guardrail metric
-*To be decided.*
+**Role:** helps explain *why* the primary metric moved (for example, whether a change shows up immediately or only later). It does **not** decide the experiment on its own.
+
+## 4. Guardrail metric: game rounds played
+**Definition:** game rounds played per player in their first 14 days (`sum_gamerounds`).
+
+**Why it's a guardrail:** the game is free and earns money from ads and purchases, which happen while people play rounds. If `gate_40` brought more players back but each played far fewer rounds, the company could earn **less** overall. So even if the primary metric improves, a clear drop in rounds played is a warning sign that blocks an automatic "ship" decision and needs a business discussion.
+
+*How exactly we compare rounds between groups is decided in section 5.*
 
 ## 5. Statistical settings and decision rule
 *To be decided.*
