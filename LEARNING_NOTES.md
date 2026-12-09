@@ -247,3 +247,8 @@ Pattern for every "why" question: **situation → decision → trade-off.**
 - **Function:** a reusable recipe; give it inputs, get an answer.
 - **Test (pytest):** a small program that checks the code is right; it warns us if someone breaks it later.
 - **SQL trick:** `AVG(true_false_column::INT)` = the share of TRUE values (the average of 1s and 0s).
+
+### Interview Q&A (Phase 2)
+**Q. Why did you write the experiment plan before looking at the results?**
+- *My first answer:* "Planning makes it clear and trustworthy to work on." (Right direction, but didn't say *what* it protects against.)
+- **Strong answer:** "So the results couldn't influence the rules. If you pick the metric, threshold or decision rule after seeing the data, you can always find something that looks like a win: switching to whichever metric happened to be significant, or slicing until a segment wins. That's p-hacking. I fixed the primary metric, α, power, MDE and decision rule up front, and committed the plan to Git so the timestamp proves it came first. Because the data already existed, I used only the control group for planning."

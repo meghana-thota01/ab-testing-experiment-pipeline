@@ -23,7 +23,7 @@
 
 ## Phase 2: Experiment design (before looking at results)
 - [x] `docs/experiment_plan.md`, including power analysis and decision rule (locked 2026-12-09)
-- [ ] Interview check
+- [x] Interview check
 
 ## Phase 3: dbt pipeline
 - [ ] Source, `stg_players`, `fct_experiment_metrics`
