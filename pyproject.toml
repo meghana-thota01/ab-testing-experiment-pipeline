@@ -15,3 +15,8 @@ dependencies = [
 dev = [
     "pytest>=9.2.0",
 ]
+
+[tool.pytest.ini_options]
+# Let tests import our code with `from analysis.... import ...`
+pythonpath = ["."]
+testpaths = ["tests"]
