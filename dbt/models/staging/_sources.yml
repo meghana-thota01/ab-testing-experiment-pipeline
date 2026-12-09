@@ -1,0 +1,26 @@
+# Sources: where the raw data lives. dbt never changes these; it only reads them.
+version: 2
+
+sources:
+  - name: raw                       # a label for this group of raw inputs
+    description: "Raw files exactly as downloaded, kept in data/raw/ (not in Git)."
+    meta:
+      # dbt-duckdb feature: read the table straight from a file.
+      # {name} is replaced by the table name below, giving ../data/raw/cookie_cats.csv
+      external_location: "read_csv_auto('../data/raw/{name}.csv', header = true)"
+    tables:
+      - name: cookie_cats
+        description: >
+          One row per player in the Cookie Cats gate experiment (Kaggle dataset,
+          license Unknown). Each player was randomly assigned to gate_30 or gate_40.
+        columns:
+          - name: userid
+            description: "Player ID."
+          - name: version
+            description: "Experiment group: gate_30 (control) or gate_40 (treatment)."
+          - name: sum_gamerounds
+            description: "Game rounds played in the first 14 days after install."
+          - name: retention_1
+            description: "TRUE if the player came back and played 1 day after install."
+          - name: retention_7
+            description: "TRUE if the player came back and played 7 days after install."
