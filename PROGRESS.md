@@ -26,7 +26,7 @@
 - [x] Interview check
 
 ## Phase 3: dbt pipeline
-- [ ] Source, `stg_players`, `fct_experiment_metrics`
+- [ ] Source ✅, `stg_players`, `fct_experiment_metrics`
 - [ ] dbt tests and docs
 - [ ] Data model write-up
 - [ ] Interview check
@@ -73,3 +73,4 @@
 - **2026-12-07:** Setup steps 1–3 done. Phase 0: `.gitignore`, uv environment, repo structure. dbt project initialized on DuckDB. Phase 0 interview check done. **Next:** Phase 1, A/B testing foundations (starting with randomization and control vs treatment).
 - **2026-12-09:** Phase 1 lessons done (hypotheses, p-value, α, errors, power, MDE, CIs, metric types). **Next:** Phase 1 interview check, then Phase 2 experiment plan.
 - **2026-12-09 (later):** Re-explained the project from scratch. Phase 2: plan written and **locked** (primary = 7-day retention, secondary = 1-day, guardrail = game rounds, α = 0.05, power 80%, MDE = 0.75 pts, decision rule). First Python code: `analysis/power.py` + 3 passing pytest tests. **Next:** Phase 2 interview check, then Phase 3 (dbt pipeline).
+- **2026-12-09 (end):** Phase 2 interview check done. Phase 3 started: raw CSV declared as a dbt source (`_sources.yml`). **Next session:** pick clearer column names, then write `stg_players` (the "wash and chop" model).
