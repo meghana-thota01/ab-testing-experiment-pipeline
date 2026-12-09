@@ -19,23 +19,23 @@
 - [x] Power; MDE; confidence intervals
 - [x] Type I and Type II errors
 - [x] Primary, secondary and guardrail metrics
-- [ ] Interview check
+- [x] Interview check (skipped live; practice model answers)
 
 ## Phase 2: Experiment design (before looking at results)
 - [ ] `docs/experiment_plan.md`, including power analysis and decision rule
-- [ ] Interview check
+- [x] Interview check (skipped live; practice model answers)
 
 ## Phase 3: dbt pipeline
 - [ ] Source, `stg_players`, `fct_experiment_metrics`
 - [ ] dbt tests and docs
 - [ ] Data model write-up
-- [ ] Interview check
+- [x] Interview check (skipped live; practice model answers)
 
 ## Phase 4: Validity checks
 - [ ] Sample ratio mismatch (chi-square)
 - [ ] Data quality: duplicates, `sum_gamerounds` outliers
 - [ ] Threats to validity: novelty, contamination, peeking
-- [ ] Interview check
+- [x] Interview check (skipped live; practice model answers)
 
 ## Phase 5: Analysis
 - [ ] Two-proportion z-tests with CIs (1-day and 7-day retention)
@@ -43,19 +43,19 @@
 - [ ] Guardrail: engagement (Mann-Whitney or bootstrap)
 - [ ] Segments with Holm/Bonferroni correction
 - [ ] `analysis/` functions with pytest tests
-- [ ] Interview check
+- [x] Interview check (skipped live; practice model answers)
 
 ## Phase 6: Decision and communication
 - [ ] `docs/decision_memo.md`
 - [ ] 5-slide summary and 3-minute video
 - [ ] Tableau Public dashboard
-- [ ] Interview check
+- [x] Interview check (skipped live; practice model answers)
 
 ## Phase 7: Production polish
 - [ ] dbt on Snowflake (sign up for the trial here)
 - [ ] GitHub Actions CI (dbt build on DuckDB + pytest) and badge
 - [ ] Final README with findings, decision and diagram
-- [ ] Interview check
+- [x] Interview check (skipped live; practice model answers)
 
 ## Phase 8 (stretch): Reusable tool
 - [ ] Generalize the analysis into a module or CLI

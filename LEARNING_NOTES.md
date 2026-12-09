@@ -189,3 +189,18 @@ Pattern for every "why" question: **situation → decision → trade-off.**
 - **Good metric qualities:** tied to business value, **sensitive** (can move during the test), **robust** (not swung by noise or a few outliers), measurable for every user.
 - **Guardrails come in two kinds:** business guardrails (engagement, revenue, crashes, latency) and **trust guardrails** (sample ratio mismatch: is the data itself valid? Phase 4).
 - **Trade-off example:** if gate_40 improves retention but sharply cuts rounds played, there may be less monetization. The guardrail forces a conversation instead of a blind ship.
+
+### Interview Q&A (Phase 1)
+*Skipped live; model answers below. **Practice these out loud.** These four are near-certain in product analytics interviews.*
+
+**Q1. Explain a p-value to a non-technical PM. What does p = 0.20 mean?**
+"If the change truly did nothing, the p-value is how often we'd see a difference this big just by chance. p = 0.20 means a gap like ours would show up 1 in 5 times by luck alone, so it's not convincing. That doesn't prove the change has no effect; it means we don't have enough evidence of one."
+
+**Q2. Type I vs Type II error? Which relates to power?**
+"Type I is a false alarm: concluding there's an effect when there isn't. Its rate is α, usually 5%. Type II is a missed effect: failing to detect a real one. Its rate is β. Power is 1 − β, the chance of catching a real effect. We usually target 80%, mainly by having enough users."
+
+**Q3. Why randomize? What if users choose their version?**
+"Randomization makes the groups equivalent on average in everything, even things we didn't measure, so any difference in outcomes is caused by the change or by chance, which statistics can quantify. If users choose, the kind of user who chooses B may already behave differently (more engaged, for example). That's confounding, and we can't separate the effect of the change from who picked it."
+
+**Q4. Cookie Cats: primary metric, guardrail, and why?**
+"Primary is 7-day retention. It's closest to long-term value and less prone to novelty effects than 1-day retention, which is secondary and helps explain the result. The guardrail is engagement, measured by game rounds played: even if retention improves, a big drop in play could hurt monetization, so it would block or at least question a launch. I'd also check sample ratio mismatch as a trust guardrail before trusting any result."
