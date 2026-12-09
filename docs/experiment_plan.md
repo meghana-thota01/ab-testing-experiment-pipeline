@@ -50,5 +50,54 @@ WHERE version = 'gate_30';
 
 **Business framing:** moving the gate is a cheap, easily reversible configuration change, so even fairly small changes in 7-day retention matter.
 
-## 6. Statistical settings and decision rule
-*To be decided.*
+## 6. Statistical settings
+
+| Setting | Value | Meaning in plain words |
+|---|---|---|
+| Hypotheses | H₀: 7-day retention is the same in both groups. H₁: it differs | We assume "no difference" unless the data clearly says otherwise |
+| Direction | **Two-sided** | The later gate could help **or** hurt; we watch for both |
+| Significance level (α) | **0.05** | We accept being fooled by luck at most 5 times in 100 |
+| Power | **80%** target | If a real difference of the MDE size exists, we catch it at least 80 times in 100 |
+| Minimum detectable effect (MDE) | **0.75 percentage points** (absolute) | Smallest change in 7-day retention we want to reliably detect: 19.02% → about 18.27% or 19.77% |
+
+### Power analysis
+Computed with `analysis/power.py` (statsmodels, Cohen's h), tested in `tests/test_power.py`.
+
+| Question | Answer |
+|---|---|
+| Players needed per group for a 0.75-point MDE | **42,328** |
+| Players available (smaller group, `gate_30`) | **44,700** ✅ |
+| Power we actually have for 0.75 points | **82.1%** ✅ (target 80%) |
+| Smallest effect detectable at 80% power with 44,700 per group | 0.73 points |
+
+**Why 0.75 points:** moving the gate is a cheap, reversible change, so small effects matter; 0.75 points is about the smallest effect this sample can reliably detect. For scale: 1 million new players × 0.75 points ≈ 7,500 more (or fewer) players still active after a week.
+
+### Methods
+| Question | Method | Why |
+|---|---|---|
+| Was the split fair? (trust check) | Chi-square test on group sizes (sample ratio mismatch) | Checks that randomization worked before trusting anything else |
+| 7-day and 1-day retention | Two-proportion z-test with 95% confidence intervals | Standard test for comparing two rates with large samples |
+| Second opinion on retention | Bootstrap 95% confidence intervals | Makes almost no assumptions; should agree with the z-test |
+| Guardrail (game rounds) | Mann-Whitney U test, plus bootstrap CI for the difference in means | Rounds are very skewed (a few players play huge amounts), so a t-test on means would be unreliable |
+| Segments (e.g. by engagement level) | Same tests, with Holm correction | **Exploratory only**: slicing data many times creates false wins by luck; segments cannot change the decision |
+
+## 7. Decision rule (fixed before looking at results)
+
+**Step 0, trust check:** if the sample ratio mismatch test gives p < 0.001, the split is suspicious; we **stop and investigate** before trusting any result. (Strict threshold because large samples flag even harmless tiny imbalances.)
+
+**Then, based on 7-day retention (the primary metric):**
+
+| Result | Decision |
+|---|---|
+| `gate_40` **significantly higher** (p < 0.05) **and** the guardrail is not significantly worse | ✅ **Ship** the gate at level 40 |
+| `gate_40` significantly higher, **but** rounds played are significantly lower | ⚠️ **Don't ship automatically**: discuss the trade-off with the business (retention vs. play time and revenue) |
+| `gate_40` **significantly lower** (p < 0.05) | ❌ **Don't ship**: keep the gate at level 30 |
+| **No significant difference** | ❌ **Don't ship**: keep level 30 (the current game, and no evidence the change helps). Report the confidence interval so the business sees which effect sizes are ruled out |
+
+- 1-day retention (secondary) and segments help **explain** the result; they **do not change** the decision.
+- No peeking or changing these rules after seeing the results. Any analysis not listed here will be labelled **exploratory**.
+
+## 8. Known limitations
+- The experiment already ran before this plan was written. To limit bias, only control-group data was used to plan, and the plan is committed to Git before any comparison between groups.
+- Retention is measured only at 1 and 7 days; long-term retention and revenue aren't in the data.
+- Rounds played (`sum_gamerounds`) covers each player's first 14 days.
