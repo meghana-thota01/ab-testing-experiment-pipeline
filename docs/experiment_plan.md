@@ -1,7 +1,7 @@
 # Experiment Plan: Moving the First Gate from Level 30 to Level 40
 
-> **Status: DRAFT, being written before looking at the experiment's results.**
-> Rule while drafting: no comparison between `gate_30` and `gate_40` is looked at until this plan is final and committed. Git commit timestamps record when each decision was made.
+> **Status: FINAL, locked on 2026-12-09, before any comparison between `gate_30` and `gate_40` was looked at.**
+> Only control-group (`gate_30`) data was used while planning. Git commit timestamps record when each decision was made. Any later change to this plan must be recorded in a "Changes after locking" section with the reason.
 
 ## 1. Background
 In *Cookie Cats*, players hit a gate that makes them wait (or pay) before continuing. Today the first gate is at **level 30**. The proposal is to move it to **level 40**, giving players 10 more free levels first.

@@ -204,3 +204,46 @@ Pattern for every "why" question: **situation → decision → trade-off.**
 
 **Q4. Cookie Cats: primary metric, guardrail, and why?**
 "Primary is 7-day retention. It's closest to long-term value and less prone to novelty effects than 1-day retention, which is secondary and helps explain the result. The guardrail is engagement, measured by game rounds played: even if retention improves, a big drop in play could hurt monetization, so it would block or at least question a launch. I'd also check sample ratio mismatch as a trust guardrail before trusting any result."
+
+---
+
+## Phase 2: Experiment plan
+
+### Why write a plan first?
+- Like agreeing on football rules **before** the match: if you choose what counts as winning *after* seeing results, you can always "win" (p-hacking).
+- Committed to Git, so the timestamp proves the rules came first.
+- Our dataset was collected before the plan, so we used **only the control group** (`gate_30`) for planning and never looked at `gate_40` until the plan was locked. Say this honestly in interviews.
+
+### Decisions (in my own reasoning)
+- **Primary = 7-day retention:** next-day return can be excitement about something new; still playing after a week shows a habit, and habits predict continued play and spending.
+- **Secondary = 1-day retention:** explains, doesn't decide.
+- **Guardrail = game rounds:** a free game earns from ads and purchases *during rounds*. More players returning but playing far fewer rounds could mean **less** money.
+- **Baseline (control only):** 44,700 players; 1-day 44.82%; 7-day **19.02%** (about 19 of every 100 players).
+
+### The luck wobble and sample size
+- Even identical groups differ a bit by chance (two handfuls from identical marble jars).
+- **More players → smaller luck wobble → smaller real differences can be seen.**
+- My simulation, both groups truly 19%: with 500 per group, luck alone made gaps up to **5.2 points**; with 45,000 per group, under **1 point**.
+- Halving the difference you want to detect needs about **4× the players**.
+
+### Power analysis results (`analysis/power.py`)
+| Difference to catch | Players needed per group |
+|---|---|
+| 2 points | 5,794 |
+| 1 point | 23,685 |
+| **0.75 points (our MDE)** | **42,328** (we have 44,700, giving 82.1% power) |
+| 0.5 points | 95,733 (not enough players) |
+- Smallest detectable effect with 44,700 per group at 80% power: **0.73 points**.
+- **Why MDE = 0.75:** the change is cheap and reversible, so small effects matter; 0.75 is about the smallest our sample can reliably detect.
+
+### Decision rule (summary)
+0. Trust check first (sample ratio mismatch, p < 0.001 means stop and investigate).
+1. Significantly better and guardrail OK: **ship**.
+2. Better but rounds significantly lower: **discuss the trade-off**.
+3. Significantly worse: **don't ship**.
+4. No significant difference: **don't ship**; the change must *prove* itself (like a new medicine).
+
+### Code concepts learned
+- **Function:** a reusable recipe; give it inputs, get an answer.
+- **Test (pytest):** a small program that checks the code is right; it warns us if someone breaks it later.
+- **SQL trick:** `AVG(true_false_column::INT)` = the share of TRUE values (the average of 1s and 0s).

@@ -22,7 +22,7 @@
 - [x] Interview check (skipped live; practice model answers)
 
 ## Phase 2: Experiment design (before looking at results)
-- [ ] `docs/experiment_plan.md`, including power analysis and decision rule
+- [x] `docs/experiment_plan.md`, including power analysis and decision rule (locked 2026-12-09)
 - [ ] Interview check
 
 ## Phase 3: dbt pipeline
@@ -72,3 +72,4 @@
 ## Session log
 - **2026-12-07:** Setup steps 1–3 done. Phase 0: `.gitignore`, uv environment, repo structure. dbt project initialized on DuckDB. Phase 0 interview check done. **Next:** Phase 1, A/B testing foundations (starting with randomization and control vs treatment).
 - **2026-12-09:** Phase 1 lessons done (hypotheses, p-value, α, errors, power, MDE, CIs, metric types). **Next:** Phase 1 interview check, then Phase 2 experiment plan.
+- **2026-12-09 (later):** Re-explained the project from scratch. Phase 2: plan written and **locked** (primary = 7-day retention, secondary = 1-day, guardrail = game rounds, α = 0.05, power 80%, MDE = 0.75 pts, decision rule). First Python code: `analysis/power.py` + 3 passing pytest tests. **Next:** Phase 2 interview check, then Phase 3 (dbt pipeline).
