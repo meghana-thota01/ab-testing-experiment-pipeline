@@ -1,6 +1,6 @@
 # Experiment Analytics Pipeline: A/B Testing a Mobile Game Progression Gate
 
-> 🚧 **Work in progress.** Results, the decision and the architecture diagram will be added once the analysis is complete.
+> 🚧 **Work in progress.** The experiment plan is locked and the pipeline is being built. Results and the ship/no-ship decision will be added once the analysis is complete — see [PROGRESS.md](PROGRESS.md) for the phase-by-phase status.
 
 ## The business question
 
@@ -11,11 +11,33 @@ In the mobile game *Cookie Cats*, players hit a **gate** that forces them to wai
 
 **Should the game move its first gate from level 30 to level 40?**
 
-This project answers that end to end: a dbt data pipeline, an experiment plan written *before* the analysis, validity checks, statistical testing, and a decision memo for a non-technical audience.
+This project answers that end to end: a dbt data pipeline, an experiment plan written *before* looking at results, validity checks, statistical testing, and a decision memo for a non-technical audience.
 
-## Planned stack
+## How it works
 
-Python (pandas, scipy, statsmodels) · dbt Core on DuckDB, then Snowflake · SQL · pytest · GitHub Actions · Tableau Public
+```
+Kaggle CSV (cookie_cats.csv, kept out of repo)
+        │
+        ▼
+dbt source → staging model → experiment metrics mart   (dbt Core on DuckDB, Snowflake planned)
+        │
+        ▼
+Python analysis (validity checks, statistical tests)   (pandas · scipy · statsmodels)
+        │
+        ▼
+Decision memo + Tableau dashboard
+```
+
+## What's done so far
+
+- ✅ **Experiment plan locked before analysis** ([docs/experiment_plan.md](docs/experiment_plan.md)): primary metric 7-day retention, secondary 1-day retention, guardrail game rounds, α = 0.05, 80% power, minimum detectable effect 0.75 percentage points, and a pre-committed decision rule.
+- ✅ **Power analysis code** in [`analysis/power.py`](analysis/power.py), covered by pytest tests in [`tests/test_power.py`](tests/test_power.py).
+- ✅ **dbt project initialized on DuckDB** with the raw CSV declared as a source; staging and metrics models are in progress.
+- 🔜 Next: dbt staging/mart models with tests, sample-ratio-mismatch and data-quality checks, two-proportion z-tests with confidence intervals, bootstrap CIs, segment analysis with multiple-comparison correction, then the decision memo and dashboard. Full checklist in [PROGRESS.md](PROGRESS.md).
+
+## Stack
+
+Python (pandas, scipy, statsmodels) · dbt Core on DuckDB, then Snowflake · SQL · pytest · GitHub Actions (planned) · Tableau Public (planned)
 
 ## Repository layout
 
@@ -23,7 +45,7 @@ Python (pandas, scipy, statsmodels) · dbt Core on DuckDB, then Snowflake · SQL
 |---|---|
 | `data/raw/` | The raw CSV (not committed; see below) |
 | `dbt/` | dbt project: sources, staging, marts, tests |
-| `analysis/` | Reusable Python functions for validity checks and statistics |
+| `analysis/` | Reusable Python functions for power analysis, validity checks, and statistics |
 | `tests/` | pytest tests for `analysis/` |
 | `docs/` | Experiment plan, data model, decision memo |
 | `dashboard/` | Tableau dashboard screenshots and link |
@@ -45,10 +67,11 @@ Python (pandas, scipy, statsmodels) · dbt Core on DuckDB, then Snowflake · SQL
 Requires [uv](https://docs.astral.sh/uv/).
 
 ```bash
-uv sync   # creates .venv with the exact pinned versions from uv.lock
+uv sync            # creates .venv with the exact pinned versions from uv.lock
+uv run pytest      # run the analysis tests
 ```
 
-More steps will be added as the pipeline is built.
+dbt commands will be added as the pipeline models land.
 
 ## License
 
